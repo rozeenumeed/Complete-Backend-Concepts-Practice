@@ -8,6 +8,4 @@ app.use(express.json())
 
 connectDb()
 
-app.post("/user",(req,res)=>{
-    UserModel.create
-})
+app.use('/api/user',router)
