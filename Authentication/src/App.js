@@ -7,3 +7,7 @@ export const app = express()
 app.use(express.json())
 
 connectDb()
+
+app.post("/user",(req,res)=>{
+    
+})
