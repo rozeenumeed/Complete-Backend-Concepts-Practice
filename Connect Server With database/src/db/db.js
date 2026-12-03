@@ -1,6 +1,6 @@
 import mongoose from 'mongoose'
 
 export async function connectDB(){
-    await mongoose.connect("mongodb+srv://roze:Whitekings1024@complete-backend.z0wxf9j.mongodb.net/halley")
+    await mongoose.connect("DatabaseKey")
     console.log("Connected to DB")
 }
