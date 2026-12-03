@@ -1,3 +1,5 @@
 import { UserModel } from "../Model/user.model";    
 
-const 
+export async function registerUser(req,res){
+    UserModel.create(req.body)
+}
