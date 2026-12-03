@@ -1,7 +1,8 @@
 import express from 'express'
 import { connectDb } from './db/db.js'
-app.use(express())
 
+export const app = express()
 
-export const app=express()
+app.use(express.json())
+
 connectDb()
