@@ -5,7 +5,7 @@ dotenv.config()
 
 export async function connectDb() {
     try {
-        await mongoose.connect(process.env.DatabaseKey)
+        await mongoose.connect(DatabaseKey)
         console.log("Db is connected")
     } catch (error) {
         console.log("Database connection failed:", error.message)
