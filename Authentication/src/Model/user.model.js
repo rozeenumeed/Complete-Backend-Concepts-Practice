@@ -7,4 +7,4 @@ const modelSchema= new mongoose.Schema({
 
 })
 
-const UserModel=mongoose.create("User",modelSchema)
+export const UserModel=mongoose.create("User",modelSchema)
