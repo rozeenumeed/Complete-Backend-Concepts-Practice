@@ -9,5 +9,5 @@ app.use(express.json())
 connectDb()
 
 app.post("/user",(req,res)=>{
-    mongoose.model(UserModel)
+    UserModel.create
 })
