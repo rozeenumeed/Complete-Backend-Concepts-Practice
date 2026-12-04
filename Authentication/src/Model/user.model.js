@@ -3,13 +3,13 @@ import mongoose from "mongoose";
 const modelSchema= new mongoose.Schema({
     username:{
         type:String,
-         unique:true
-    },
+     unique:true
+    }
     email:
     {
     type:String,
      unique:true
-    },
+    }
 
     password:String,
 
