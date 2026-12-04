@@ -1,11 +1,16 @@
 import mongoose from "mongoose";
 
 const modelSchema= new mongoose.Schema({
-    username:String,
-    emal:
-    {type:String,
-     unique:true}
-     
+    username:{
+        type:String,
+         unique:true
+    }
+    email:
+    {
+    type:String,
+     unique:true
+    }
+
     password:String,
 
 })
