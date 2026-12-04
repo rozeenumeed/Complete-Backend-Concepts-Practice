@@ -9,7 +9,7 @@ const modelSchema= new mongoose.Schema({
     {
     type:String,
      unique:true
-    }
+    },
 
     password:String,
 
