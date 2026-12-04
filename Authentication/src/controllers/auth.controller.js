@@ -9,5 +9,8 @@ export async function registerUser(req,res){
         user
     })
 
-    const 
+    const token=jwt.sign({
+        id:user._id,
+        
+    })
 }
