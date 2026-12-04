@@ -1,5 +1,5 @@
 import { UserModel } from "../Model/user.model.js";
-import cookieParser from 'cookie-parser'
+
 import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
 
@@ -12,11 +12,11 @@ export async function registerUser(req,res){
        { id:user._id},
         process.env.JWT_SECRET
     )
-    res.cookie()
+    res.cookie("token",token)
     res.status(201).json({
         message:"User registered successfully",
-        user,
-        token
+        user
+        
     })
 
    
