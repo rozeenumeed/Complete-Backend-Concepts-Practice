@@ -1,5 +1,5 @@
 import { UserModel } from "../Model/user.model.js";
-import jwt from 'jsonwebtoken'
+import {jwt} from 'jsonwebtoken'
 
 export async function registerUser(req,res){
     const user=await UserModel.create(req.body)
