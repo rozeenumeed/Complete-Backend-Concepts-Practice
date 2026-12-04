@@ -1,5 +1,6 @@
 import { UserModel } from "../Model/user.model.js";
 import {jwt} from 'jsonwebtoken'
+import 
 
 export async function registerUser(req,res){
     const user=await UserModel.create(req.body)
@@ -11,6 +12,6 @@ export async function registerUser(req,res){
 
     const token=jwt.sign({
         id:user._id,
-        
+        process.env.JWT_SECRET
     })
 }
