@@ -1,6 +1,8 @@
 import { UserModel } from "../Model/user.model.js";
-import {jwt} from 'jsonwebtoken'
+import jwt from 'jsonwebtoken'
 import dotenv from 'dotenv'
+
+dotenv.config()
 
 export async function registerUser(req,res){
     const user=await UserModel.create(req.body)
