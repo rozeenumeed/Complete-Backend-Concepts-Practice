@@ -1,4 +1,5 @@
-import { UserModel } from "../Model/user.model.js";    
+import { UserModel } from "../Model/user.model.js";
+import {jwt} from 
 
 export async function registerUser(req,res){
     const user=await UserModel.create(req.body)
