@@ -8,4 +8,6 @@ export async function registerUser(req,res){
         message:"User registered successfully",
         user
     })
+
+    const 
 }
