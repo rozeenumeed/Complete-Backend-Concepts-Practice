@@ -6,7 +6,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 export async function registerUser(req,res){
-    const user=await UserModel.create(req.body)
+    
      
      const token=jwt.sign(
        { id:user._id},
@@ -16,7 +16,10 @@ export async function registerUser(req,res){
 
     res.cookie("token",token)
 
-    const cookieToken=req.
+    const cookieToken=req.cookie.token
+    if(cookieToken==token){
+              const user=await UserModel.create(req.body)
+    }
     res.status(201).json({
         message:"User registered successfully",
         user
