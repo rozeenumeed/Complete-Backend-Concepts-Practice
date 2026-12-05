@@ -1,12 +1,16 @@
 import express from 'express'
 import jwt, { verify } from 'jsonwebtoken'
 import { UserModel } from "../Model/user.model.js";
+import dotenv from 'dotenv'
+
+dotenv.config()
+
 const router=express.Router()
 
 
 router.post('/create',(req,res)=>{
     const token=req.body.token
-    
+
      try{
        const decode=jwt.verify(token, process.env.JWT_SECRET)
        if(decode.id==token.id){
