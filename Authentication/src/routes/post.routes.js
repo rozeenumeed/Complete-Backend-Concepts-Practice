@@ -9,7 +9,7 @@ const router=express.Router()
 
 
 router.post('/create',(req,res)=>{
-    const token=req.body.token
+    const token=req.cookies.token
 
      try{
        const decode=jwt.verify(token, process.env.JWT_SECRET)
