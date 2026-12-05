@@ -38,7 +38,7 @@ export async function registerUser(req,res){
     })
   try{
        const decode=jwt.verify(token, process.env.JWT_SECRET)
-
+       console.log(dec)
   }
   catch(err){
    return res.status(401).json({
