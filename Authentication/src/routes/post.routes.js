@@ -13,8 +13,10 @@ router.post('/create',(req,res)=>{
     
      try{
        const decode=jwt.verify(token, process.env.JWT_SECRET)
-       const user = UserModel.findById(decode.id)
-       
+       const user =await UserModel.findById(decode.id)
+        if(user){
+            console.log(user.username)
+        }
   }
   catch(err){
    return res.status(401).json({
