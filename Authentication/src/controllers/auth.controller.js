@@ -8,7 +8,12 @@ dotenv.config()
 export async function registerUser(req,res){
     const user=await UserModel.create(req.body)
      
-    const alreadyExistUser=await UserModel.findOne(user.email || user.username)
+    const alreadyExistUser=await UserModel.findOne({
+    $or[
+        {emial:user.body.email},
+        {username:user.body.username}
+    ]
+    })
 
      const token=jwt.sign(
        { id:user._id},
