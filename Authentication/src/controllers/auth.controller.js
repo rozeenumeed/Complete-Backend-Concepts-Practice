@@ -9,9 +9,9 @@ export async function registerUser(req,res){
     const user=await UserModel.create(req.body)
      
     const alreadyExistUser=await UserModel.findOne({
-    $or[
-        {emial:user.body.email},
-        {username:user.body.username}
+    $or:[
+        {email:req.body.email},
+        {username:req.body.username}
     ]
     })
 
