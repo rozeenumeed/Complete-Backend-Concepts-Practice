@@ -6,7 +6,7 @@ import dotenv from 'dotenv'
 dotenv.config()
 
 export async function registerUser(req,res){
-    const user=await UserModel.create(req.body)
+    
      
     const alreadyExistUser=await UserModel.findOne({
     $or:[
@@ -15,6 +15,15 @@ export async function registerUser(req,res){
     ]
     })
 
+    if(alreadyExistUser){
+        res.status(409).json({
+            message:"User already exist"
+        })
+    }
+
+
+    const user=await UserModel.create(req.body)
+    
      const token=jwt.sign(
        { id:user._id},
         process.env.JWT_SECRET
