@@ -39,6 +39,8 @@ export async function registerUser(req,res){
   try{
        const decode=verify(token, process.env.JWT_SECRET)
   }
-  
+  catch(){
+    
+  }
 
 }
