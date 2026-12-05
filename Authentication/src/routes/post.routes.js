@@ -14,7 +14,7 @@ router.post('/create',(req,res)=>{
      try{
        const decode=jwt.verify(token, process.env.JWT_SECRET)
        if(decode.id==token.id){
-        
+          console.log(user)
        }
   }
   catch(err){
