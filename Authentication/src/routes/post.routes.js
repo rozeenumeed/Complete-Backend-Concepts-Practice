@@ -10,12 +10,11 @@ const router=express.Router()
 
 router.post('/create',(req,res)=>{
     const token=req.cookies.token
-    const user = UserModel.findById
+    
      try{
        const decode=jwt.verify(token, process.env.JWT_SECRET)
-       if(decode.id==token.id){
-          console.log(user)
-       }
+       const user = UserModel.findById(decode.id)
+       
   }
   catch(err){
    return res.status(401).json({
