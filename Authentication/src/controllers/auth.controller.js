@@ -17,7 +17,7 @@ export async function registerUser(req,res){
 
     res.cookie("token",token)
 
-    const cookieToken=req.cookie.token
+    
     res.status(201).json({
         message:"User registered successfully",
         user
