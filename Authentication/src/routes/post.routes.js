@@ -1,5 +1,6 @@
 import express from 'express'
 import jwt, { verify } from 'jsonwebtoken'
+import { UserModel } from "../Model/user.model.js";
 const router=express.Router()
 
 
