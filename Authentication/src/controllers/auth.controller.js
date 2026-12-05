@@ -1,6 +1,6 @@
 import { UserModel } from "../Model/user.model.js";
 
-import jwt from 'jsonwebtoken'
+import jwt, { verify } from 'jsonwebtoken'
 import dotenv from 'dotenv'
 
 dotenv.config()
@@ -31,13 +31,11 @@ export async function registerUser(req,res){
 
 
     res.cookie("token",token)
-
-    
     res.status(201).json({
         message:"User registered successfully",
         user
         
     })
   
-   
+  const decode=verify()
 }
