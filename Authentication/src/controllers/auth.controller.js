@@ -16,14 +16,14 @@ export async function registerUser(req,res){
     })
 
     if(alreadyExistUser){
-        res.status(409).json({
+      return   res.status(409).json({
             message:"User already exist"
         })
     }
 
 
     const user=await UserModel.create(req.body)
-    
+
      const token=jwt.sign(
        { id:user._id},
         process.env.JWT_SECRET
