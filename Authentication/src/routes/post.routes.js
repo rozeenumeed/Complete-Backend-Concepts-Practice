@@ -8,7 +8,7 @@ dotenv.config()
 const router=express.Router()
 
 
-router.post('/create',(req,res)=>{
+router.post('/create',async (req,res)=>{
     const token=req.cookies.token
     
      try{
