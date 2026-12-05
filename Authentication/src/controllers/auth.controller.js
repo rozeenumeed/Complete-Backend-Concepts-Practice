@@ -36,16 +36,6 @@ export async function registerUser(req,res){
         user
         
     })
-  try{
-       const decode=jwt.verify(token, process.env.JWT_SECRET)
-       if(decode.id==token.id){
-        
-       }
-  }
-  catch(err){
-   return res.status(401).json({
-    message:"Unauthorized"
-   })
-  }
+ 
 
 }

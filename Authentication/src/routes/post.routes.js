@@ -3,4 +3,17 @@ import jwt, { verify } from 'jsonwebtoken'
 const router=express.Router()
 
 
-router.post('/create')
+router.post('/create',(req,res)=>{
+    const token=req.body.token
+     try{
+       const decode=jwt.verify(token, process.env.JWT_SECRET)
+       if(decode.id==token.id){
+        
+       }
+  }
+  catch(err){
+   return res.status(401).json({
+    message:"Unauthorized"
+   })
+  }
+})
